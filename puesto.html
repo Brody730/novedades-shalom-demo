@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Puesto | Novedades Shalom</title>
+<link rel="icon" href="icono.png">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="puesto.js"></script>
+</head>
+<body>
+<main class="puesto-panel">
+  <h1>Sellos del puesto</h1>
+  <div id="autorizar" class="aviso-puesto" hidden>
+    <p><b>Este teléfono todavía no puede dar sellos.</b> Copia su clave y pégala en el panel, en Datos del negocio, Teléfonos que dan sellos.</p>
+    <label for="clave">Clave de este teléfono</label>
+    <textarea id="clave" rows="3" readonly></textarea>
+    <button id="copiar" class="boton completo">Copiar clave</button>
+  </div>
+  <p id="reglas"></p>
+  <button class="boton completo" data-tipo="s">Dar un sello</button>
+  <button class="boton borde completo" data-tipo="c">Aplicar el descuento</button>
+  <button class="boton borde completo" data-tipo="sitio">Mostrar el catálogo</button>
+  <div id="codigo" hidden>
+    <img alt="Código QR para la clienta">
+    <p id="instruccion" role="status"></p>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3e1e2">
+<title>Novedades Shalom | Moda y accesorios</title>
+<meta name="description" content="Moda, accesorios, belleza y novedades. Arma tu pedido y confírmalo por WhatsApp.">
+<meta property="og:title" content="Novedades Shalom | Moda y accesorios">
+<meta property="og:description" content="Arma tu pedido y confírmalo por WhatsApp.">
+<link rel="icon" href="icono.png">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<details id="previa" class="previa" hidden><summary><strong>Vista previa.</strong> Ver qué falta confirmar</summary><ul id="previa-lista"></ul></details>
+
+<header class="cabecera">
+  <div class="ancho nav">
+    <a class="marca" href="#inicio"><img src="logo.webp" alt="" width="56" height="56">Novedades Shalom</a>
+    <nav aria-label="Principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#regalo">Regalos</a>
+      <a href="#tarjeta">Mi tarjeta</a>
+      <a href="#nosotros">Ubicación</a>
+    </nav>
+    <button class="boton abrir-pedido solo-ancho" disabled>Mi pedido <span class="contador">0</span></button>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="puesto">
+    <div class="toldo" aria-hidden="true"></div>
+    <svg class="guirnalda" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 8 q150 80 300 0 q150 80 300 0 q150 80 300 0 q150 80 300 0"/><g transform="translate(51 38)"><circle r="15"/><circle r="6"/></g><g transform="translate(117 53)"><circle r="15"/><circle r="6"/></g><g transform="translate(183 53)"><circle r="15"/><circle r="6"/></g><g transform="translate(249 38)"><circle r="15"/><circle r="6"/></g><g transform="translate(351 38)"><circle r="15"/><circle r="6"/></g><g transform="translate(417 53)"><circle r="15"/><circle r="6"/></g><g transform="translate(483 53)"><circle r="15"/><circle r="6"/></g><g transform="translate(549 38)"><circle r="15"/><circle r="6"/></g><g transform="translate(651 38)"><circle r="15"/><circle r="6"/></g><g transform="translate(717 53)"><circle r="15"/><circle r="6"/></g><g transform="translate(783 53)"><circle r="15"/><circle r="6"/></g><g transform="translate(849 38)"><circle r="15"/><circle r="6"/></g><g transform="translate(951 38)"><circle r="15"/><circle r="6"/></g><g transform="translate(1017 53)"><circle r="15"/><circle r="6"/></g><g transform="translate(1083 53)"><circle r="15"/><circle r="6"/></g><g transform="translate(1149 38)"><circle r="15"/><circle r="6"/></g></svg>
+    <div id="tendedero" class="tendedero" role="group" aria-label="Novedades"></div>
+    <div class="ancho portada">
+      <div>
+        <h1>Lo bonito del tianguis, a un mensaje</h1>
+        <p>Elige lo que te guste, arma tu pedido y confírmalo con Shalom por WhatsApp.</p>
+        <a class="boton claro" href="#catalogo">Ver el catálogo</a>
+      </div>
+      <div class="cita">
+        <p id="cita-titulo" class="cita-titulo"></p>
+        <p id="cita-fecha"></p>
+        <div id="cuenta" class="cuenta" role="timer" hidden>
+          <span><b></b>días</span><span><b></b>horas</span><span><b></b>min</span><span><b></b>seg</span>
+        </div>
+        <p id="cita-ejemplo" class="cita-nota" hidden>Fecha de ejemplo. Shalom la cambia desde su panel.</p>
+        <a id="cita-grupo" target="_blank" rel="noopener" hidden>Entérate en el grupo de WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogo" class="ancho">
+    <div class="encabezado">
+      <h2>¿Qué se te antoja hoy?</h2>
+      <input id="buscar" type="search" aria-label="Buscar en el catálogo" placeholder="Buscar aretes, ligas, bolsas" disabled>
+    </div>
+    <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoría"></div>
+    <p id="resultado" class="resultado" role="status">Cargando catálogo…</p>
+    <div id="productos" class="productos"></div>
+    <noscript><p>Para ver el catálogo activa JavaScript en tu navegador.</p></noscript>
+  </section>
+
+  <section id="regalo" class="regalo">
+    <div class="ancho regalo-caja">
+      <div>
+        <h2>Arma un regalo</h2>
+        <p>Escoge la bolsa y lo que lleva adentro. Shalom lo envuelve y te lo entrega listo.</p>
+        <fieldset><legend>La bolsa</legend><div id="regalo-bolsas" class="fila"></div></fieldset>
+        <fieldset><legend>Lo de adentro</legend><div id="regalo-detalles" class="fila"></div></fieldset>
+      </div>
+      <div class="regalo-vista">
+        <div class="bolsa" aria-hidden="true">
+          <div id="regalo-asoman"></div>
+          <svg viewBox="0 0 300 330">
+            <path d="M82 96C82 10 150 10 150 96M150 96C150 10 218 10 218 96" fill="none" stroke="#3d0f2a" stroke-width="7"/>
+            <path d="M22 92H278L290 322H10Z" fill="#ffe3e9" stroke="#a65f4e" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M150 262C108 232 86 212 86 184c0-19 14-32 32-32 13 0 25 7 32 19 7-12 19-19 32-19 18 0 32 13 32 32 0 28-22 48-64 78Z" fill="#b8285a" stroke="#a65f4e" stroke-width="4"/>
+          </svg>
+        </div>
+        <p id="regalo-resumen" role="status"></p>
+        <button id="regalo-agregar" class="boton completo" disabled>Agregar regalo al pedido</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarjeta" class="lealtad">
+    <div class="ancho lealtad-caja">
+      <div class="lealtad-tarjeta">
+        <img src="logo.webp" alt="" width="96" height="96" loading="lazy">
+        <p class="lealtad-titulo">¡Tu lealtad tiene recompensa!</p>
+        <ol id="sellos"></ol>
+        <p id="lealtad-pie" class="lealtad-pie"></p>
+      </div>
+      <div>
+        <h2>Tu tarjeta, siempre contigo</h2>
+        <p id="lealtad-reglas"></p>
+        <p>En el puesto te muestran un código. Apunta con la cámara de tu teléfono y tu sello aparece aquí. Sin registrarte y sin dar tus datos.</p>
+        <p id="lealtad-estado" class="lealtad-estado" role="status"></p>
+        <button id="lealtad-demo" class="boton" hidden></button>
+        <p id="lealtad-nota" class="ayuda"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="clientas" class="ancho clientas">
+    <div>
+      <h2>¿Ya estrenaste?</h2>
+      <p>Mándanos la foto de tu compra. Si nos das permiso, la ponemos aquí.</p>
+      <a id="clientas-enviar" class="boton borde" target="_blank" rel="noopener">Enviar mi foto por WhatsApp</a>
+    </div>
+    <div id="clientas-fotos" class="clientas-fotos" hidden></div>
+  </section>
+
+  <section id="pedir" class="pedir">
+    <div class="ancho">
+      <h2>Así se pide</h2>
+      <ol>
+        <li><h3>Elige</h3><p>Toca un producto para ver sus fotos y opciones, y agrégalo a tu pedido.</p></li>
+        <li><h3>Envía</h3><p>Tu pedido se abre en WhatsApp ya escrito, con productos, total estimado y folio.</p></li>
+        <li><h3>Confirma</h3><p>Shalom te contesta si hay existencias, el total final y cómo recibirlo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="nosotros" class="ancho nosotros">
+    <img src="logo-completo.webp" alt="Logo de Novedades Shalom, moda y accesorios" width="720" height="721" loading="lazy">
+    <div>
+      <h2>Quiénes somos</h2>
+      <p id="texto-nosotros"></p>
+      <dl id="contacto">
+        <dt>Dónde estamos</dt><dd id="ubicacion"></dd>
+        <dt>Días y horario</dt><dd id="horario"></dd>
+        <dt>Apartado, pago y entrega</dt><dd id="entrega"></dd>
+      </dl>
+      <p class="acciones">
+        <a id="duda" class="boton" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a id="facebook" class="boton borde" target="_blank" rel="noopener" hidden>Facebook</a>
+        <a id="instagram" class="boton borde" target="_blank" rel="noopener" hidden>Instagram</a>
+        <a id="grupo" class="boton borde" target="_blank" rel="noopener" hidden>Grupo de WhatsApp</a>
+      </p>
+    </div>
+    <div id="mapa" class="mapa" hidden>
+      <iframe title="Mapa de Dr. Montes de Oca" loading="lazy"></iframe>
+      <a class="boton" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <p class="pie-marca">Novedades Shalom</p>
+    <p>Precios en pesos mexicanos. Tu pedido se guarda solo en este dispositivo hasta que lo envías por WhatsApp.</p>
+  </div>
+</footer>
+
+<button class="boton flotante abrir-pedido" disabled hidden>Mi pedido <span class="contador">0</span></button>
+
+<dialog id="detalle" aria-labelledby="detalle-nombre">
+  <button class="cerrar" aria-label="Cerrar producto">×</button>
+  <div class="detalle">
+    <div class="galeria">
+      <div id="detalle-fotos" class="pista" role="group" aria-label="Fotos del producto" tabindex="0"></div>
+      <div id="detalle-miniaturas" class="miniaturas"></div>
+    </div>
+    <div class="ficha">
+      <h2 id="detalle-nombre"></h2>
+      <p class="precio" id="detalle-precio"></p>
+      <p class="estado" id="detalle-estado"></p>
+      <p id="detalle-descripcion"></p>
+      <ul id="detalle-detalles"></ul>
+      <fieldset id="detalle-variantes"><legend>Elige una opción</legend><div class="opciones"></div></fieldset>
+      <p id="detalle-error" class="error" role="alert"></p>
+      <div class="comprar">
+        <button id="detalle-agregar" class="boton"></button>
+        <button class="boton borde abrir-pedido" disabled>Mi pedido <span class="contador">0</span></button>
+      </div>
+      <p class="enlaces">
+        <button id="detalle-favorito"></button>
+        <a id="detalle-preguntar" target="_blank" rel="noopener">Preguntar por este producto</a>
+        <button id="detalle-compartir">Compartir</button>
+      </p>
+      <p id="detalle-ejemplo" class="ayuda">Producto de ejemplo con foto ilustrativa. No representa existencias ni precios de Shalom.</p>
+    </div>
+    <section id="parecidos" class="parecidos">
+      <h3>También te puede gustar</h3>
+      <div></div>
+    </section>
+  </div>
+</dialog>
+
+<dialog id="pedido" aria-labelledby="titulo-pedido">
+  <button class="cerrar" aria-label="Cerrar pedido">×</button>
+  <h2 id="titulo-pedido">Tu pedido</h2>
+  <ul id="avisos" class="avisos" role="alert" hidden></ul>
+  <p id="vacio">Todavía no agregas productos. Toca uno del catálogo para empezar.</p>
+  <div id="resumen" hidden>
+    <div id="lineas"></div>
+    <p class="total"><span>Total estimado</span><span id="total"></span></p>
+    <div id="envoltura" class="envoltura" hidden>
+      <p><b>Va envuelto para regalo.</b> <span id="envoltura-costo"></span></p>
+      <label for="dedicatoria">Dedicatoria para la tarjeta (opcional)</label>
+      <textarea id="dedicatoria" rows="2" maxlength="200" placeholder="Ej. Para Ana, ¡feliz cumpleaños!"></textarea>
+    </div>
+    <label for="nota">Nota para Shalom (opcional)</label>
+    <textarea id="nota" rows="2" maxlength="300" placeholder="Ej. qué día podrías recogerlo"></textarea>
+    <a id="enviar" class="boton completo" target="_blank" rel="noopener"></a>
+    <p class="ayuda">Folio <b id="folio"></b>. Aún no es una compra: Shalom te confirma disponibilidad, total y entrega.</p>
+    <div id="tras-envio" class="tras-envio" hidden>
+      <p><b>¿Ya enviaste el mensaje en WhatsApp?</b> Vacía este pedido para no repetirlo. Si cambias algo, envíalo de nuevo: conserva el mismo folio.</p>
+      <button id="vaciar" class="boton borde completo">Ya lo envié, vaciar pedido</button>
+    </div>
+  </div>
+</dialog>
+
+<p id="aviso" class="aviso" role="status" popover="manual"></p>
+
+<template id="plantilla-producto">
+  <article class="tarjeta">
+    <div class="foto"></div>
+    <h3><a></a></h3>
+    <p class="precio"></p>
+    <p class="estado"></p>
+    <button class="favorito"></button>
+    <button class="agregar">+</button>
+  </article>
+</template>
+
+<template id="plantilla-renglon">
+  <div class="renglon">
+    <div class="foto"></div>
+    <div><b></b><small></small></div>
+    <div class="cantidad"><button value="-1">−</button><output></output><button value="1">+</button></div>
+    <label class="envolver"><input type="checkbox"> Envolver para regalo</label>
+  </div>
+</template>
+</body>
+</html>
