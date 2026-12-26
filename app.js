@@ -134,6 +134,7 @@ function enlaceA(p, clase, medidas) {
 function pintarTendedero() {
   // datos.json ya trae primero las novedades.
   $('#tendedero').replaceChildren(...vendibles().slice(0, 5).map(p => enlaceA(p, 'colgado', '210px')));
+  for (const img of $('#tendedero').querySelectorAll('img')) img.loading = 'eager';
 }
 
 function pintarFiltros() {
