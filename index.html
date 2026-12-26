@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="modulepreload" href="pedido.js">
 <link rel="modulepreload" href="lealtad.js">
+<link rel="modulepreload" href="cambios.js">
 <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -144,8 +145,9 @@
       </p>
     </div>
     <div id="mapa" class="mapa" hidden>
-      <iframe title="Mapa de Dr. Montes de Oca" loading="lazy"></iframe>
-      <a class="boton" target="_blank" rel="noopener">Cómo llegar</a>
+      <div id="lugares" class="lugares" role="group" aria-label="Elige un lugar"></div>
+      <iframe loading="lazy"></iframe>
+      <a class="boton" target="_blank" rel="noopener"></a>
     </div>
   </section>
 </main>

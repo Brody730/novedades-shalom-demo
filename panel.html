@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3d0f2a">
+<title>Panel | Novedades Shalom</title>
+<link rel="icon" href="icono.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="panel.css">
+<script type="module" src="panel.js"></script>
+</head>
+<body>
+<main id="entrar" class="entrar">
+  <img src="logo.webp" alt="" width="120" height="120">
+  <h1>Panel de Shalom</h1>
+  <form id="form-entrar">
+    <input type="text" name="usuario" value="shalom" autocomplete="username" hidden>
+    <label for="clave">Clave</label>
+    <input id="clave" type="password" autocomplete="current-password" autocapitalize="none" required>
+    <button class="boton completo">Entrar</button>
+  </form>
+  <p id="entrar-error" class="error" role="alert"></p>
+  <button id="practicar" class="boton borde completo">Practicar sin clave</button>
+  <p class="ayuda">En la práctica puedes mover todo sin miedo: se queda en este teléfono y no cambia la página.</p>
+</main>
+
+<main id="preparar" class="entrar" hidden>
+  <h1>Crear la clave del panel</h1>
+  <ol>
+    <li><a id="crear-llave" target="_blank" rel="noopener">Abre GitHub</a>. En <b>Repository access</b> elige <b>Only select repositories</b> y marca solo <b id="nombre-repo"></b>.</li>
+    <li>Toca <b>Generate token</b> y copia la llave.</li>
+    <li>Pégala aquí. Se guarda cifrada y nadie la puede leer sin la clave.</li>
+  </ol>
+  <form id="form-preparar">
+    <label for="llave">Llave de GitHub</label>
+    <input id="llave" type="password" autocomplete="off" required>
+    <button class="boton completo">Crear clave</button>
+  </form>
+  <p id="preparar-estado" role="status"></p>
+</main>
+
+<div id="trabajo" hidden>
+  <header class="panel-cabecera">
+    <h1>Panel de Shalom</h1>
+    <a href="./" target="_blank">Ver la página</a>
+    <p id="modo" hidden>Estás practicando. Nada de esto se publica.</p>
+    <nav aria-label="Secciones">
+      <button data-vista="productos">Productos</button>
+      <button data-vista="negocio">Negocio</button>
+      <button data-vista="clientas">Clientas</button>
+    </nav>
+  </header>
+
+  <main class="panel-vistas">
+    <section id="vista-productos">
+      <div class="panel-acciones">
+        <input id="filtro" type="search" aria-label="Buscar producto" placeholder="Buscar producto">
+        <button id="nuevo" class="boton">+ Producto nuevo</button>
+      </div>
+      <p id="conteo" class="ayuda"></p>
+      <div id="lista"></div>
+    </section>
+    <section id="vista-negocio" hidden>
+      <div id="confirmar" class="confirmar"></div>
+      <div id="campos"></div>
+      <h2>Tarjeta de lealtad</h2>
+      <p>El teléfono autorizado muestra los códigos que escanean las clientas.</p>
+      <div id="telefonos"></div>
+      <p class="acciones">
+        <button id="autorizar" class="boton">Autorizar este teléfono</button>
+        <a class="boton borde" href="puesto.html">Dar sellos</a>
+      </p>
+    </section>
+    <section id="vista-clientas" hidden>
+      <form id="form-clienta" class="ficha-panel">
+        <h2>Clientas con sus compras</h2>
+        <label>Foto <input name="foto" type="file" accept="image/*" required></label>
+        <label>Texto corto <input name="texto" maxlength="80" placeholder="Ej. Estrenando sus pinzas"></label>
+        <label class="casilla"><input name="permiso" type="checkbox" required> Me dio permiso de publicar su foto. Si es menor, lo dio su mamá, papá o tutor.</label>
+        <button class="boton">Agregar foto</button>
+      </form>
+      <div id="lista-clientas"></div>
+    </section>
+  </main>
+
+  <footer class="barra" id="barra" hidden>
+    <p id="barra-texto" role="status"></p>
+    <button id="descartar" class="boton borde">Descartar</button>
+    <button id="publicar" class="boton"></button>
+  </footer>
+</div>
+
+<dialog id="editar" aria-labelledby="editar-titulo">
+  <form id="form-producto" class="ficha-panel">
+    <h2 id="editar-titulo"></h2>
+    <div id="fotos" class="fotos-panel"></div>
+    <div class="acciones">
+      <label class="boton borde">Agregar fotos<input id="agregar-fotos" type="file" accept="image/*" multiple></label>
+      <label class="boton borde">Foto en la mano<input id="agregar-mano" type="file" accept="image/*"></label>
+    </div>
+    <label>Nombre <input name="nombre" maxlength="80" required></label>
+    <div class="dos">
+      <label>Precio en pesos <input name="precio" type="number" inputmode="decimal" min="1" step="any" required></label>
+      <label>Categoría <input name="categoria" list="categorias" required></label>
+    </div>
+    <datalist id="categorias"></datalist>
+    <fieldset><legend>¿Hay?</legend><div class="estados" id="estado-producto"></div></fieldset>
+    <label>Descripción <textarea name="descripcion" rows="3" maxlength="400"></textarea></label>
+    <label>Detalles, uno por renglón <textarea name="detalles" rows="2" placeholder="Mide 8 cm"></textarea></label>
+    <label>Opciones, una por renglón <textarea name="variantes" rows="2" placeholder="Rosa&#10;Azul"></textarea></label>
+    <label class="casilla"><input name="novedad" type="checkbox"> Es novedad. Sale colgado en la portada</label>
+    <label class="casilla"><input name="envuelve" type="checkbox"> Es bolsa o caja para envolver regalos</label>
+    <p id="producto-error" class="error" role="alert"></p>
+    <div class="acciones">
+      <button class="boton">Guardar</button>
+      <button type="button" class="boton borde" id="cancelar">Cancelar</button>
+      <button type="button" class="boton borde" id="borrar">Borrar producto</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

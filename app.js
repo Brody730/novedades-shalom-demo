@@ -3,10 +3,13 @@ import {
   nuevoFolio, mensaje, enlaceWhatsApp, esVistaPrevia, pendientes, cuentaRegresiva,
 } from './pedido.js';
 import { TARJETA_NUEVA, aplicarSello, validar } from './lealtad.js';
+import { CLAVE_PRACTICA, conBorrador } from './cambios.js';
 
 const $ = s => document.querySelector(s);
 const crear = (etiqueta, propiedades) => Object.assign(document.createElement(etiqueta), propiedades);
 const CLAVE = 'shalom-pedido';
+// El modo práctica del panel abre la página con ?practica: muestra cambios que solo existen en ese teléfono.
+const PRACTICA = new URLSearchParams(location.search).has('practica');
 const VACIO = { folio: '', lineas: [], nota: '', dedicatoria: '', enviado: false };
 
 let datos;
@@ -38,7 +41,8 @@ const guardarPedido = () => guardar(CLAVE, pedido);
 async function bajarDatos() {
   const respuesta = await fetch('datos.json', { cache: 'no-cache' });
   if (!respuesta.ok) throw new Error(`datos.json: ${respuesta.status}`);
-  return respuesta.text();
+  const texto = await respuesta.text();
+  return PRACTICA ? conBorrador(texto, leer(CLAVE_PRACTICA, {})) : texto;
 }
 
 async function cargar() {
@@ -82,6 +86,7 @@ function pintarNegocio() {
   const { negocio } = datos;
   const previa = esVistaPrevia(datos);
   $('#previa').hidden = !previa;
+  if (PRACTICA) $('#previa summary').textContent = 'Así se ve tu práctica. Nadie más la ve.';
   if (previa) {
     $('#previa-lista').replaceChildren(...pendientes(datos).map(p => crear('li', { textContent: p })));
     if (!$('meta[name=robots]')) document.head.append(crear('meta', { name: 'robots', content: 'noindex' }));
@@ -95,15 +100,27 @@ function pintarNegocio() {
     $(`#${id}`).hidden = !url;
     if (url) $(`#${id}`).href = url;
   }
-  $('#mapa').hidden = !negocio.mapa;
-  if (negocio.mapa) {
-    const [lat, lon] = negocio.mapa.split(',').map(Number);
-    const marco = [lon - .012, lat - .008, lon + .012, lat + .008].map(n => n.toFixed(5)).join(',');
-    $('#mapa iframe').src = `https://www.openstreetmap.org/export/embed.html?bbox=${marco}&layer=mapnik&marker=${lat},${lon}`;
-    $('#mapa a').href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
-  }
+  pintarMapa(negocio.lugares[0]);
   pintarCita();
   $('#duda').href = enlaceWhatsApp(negocio.whatsapp, `Hola, ${negocio.nombre}. Tengo una duda: `);
+}
+
+function pintarMapa(elegido) {
+  const { lugares } = datos.negocio;
+  $('#mapa').hidden = !elegido;
+  if (!elegido) return;
+  const [lat, lon] = elegido.punto.split(',').map(Number);
+  const marco = [lon - .004, lat - .0024, lon + .004, lat + .0024].map(n => n.toFixed(5)).join(',');
+  $('#mapa iframe').title = `Mapa: ${elegido.nombre}`;
+  $('#mapa iframe').src = `https://www.openstreetmap.org/export/embed.html?bbox=${marco}&layer=mapnik&marker=${lat},${lon}`;
+  $('#mapa > a').href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+  $('#mapa > a').textContent = `Cómo llegar: ${elegido.nombre}`;
+  $('#lugares').replaceChildren(...lugares.map(l => {
+    const boton = crear('button', { textContent: l.nombre });
+    boton.setAttribute('aria-pressed', l === elegido);
+    boton.addEventListener('click', () => pintarMapa(l));
+    return boton;
+  }));
 }
 
 let relojCita;
